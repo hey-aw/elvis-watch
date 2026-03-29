@@ -1,0 +1,63 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildOnly"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "420fcad1cde257577fc3c7025ee4395bdaf870b07f3ca4eea4c106fe18d91590"
+    }
+  ],
+  "containerPath" : "/Users/aw/Developer/elvis-watch/ElvisWatch.xcodeproj",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "activeArchitecture" : "undefined_arch",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : true,
+      "hostTargetedPlatform" : null,
+      "platform" : "appletvsimulator",
+      "sdk" : "appletvsimulator26.4",
+      "sdkVariant" : "appletvsimulator",
+      "supportedArchitectures" : [
+        "i386",
+        "x86_64"
+      ],
+      "targetArchitecture" : "undefined_arch"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Products",
+      "derivedDataPath" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim",
+      "indexDataStoreFolderPath" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "commandLine" : {
+        "table" : {
+          "CODE_SIGNING_ALLOWED" : "NO"
+        }
+      },
+      "synthesized" : {
+        "table" : {
+          "ACTION" : "build",
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "YES"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

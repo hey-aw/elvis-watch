@@ -1,0 +1,33 @@
+name: ElvisWatch
+options:
+  bundleIdPrefix: com.aw
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+targets:
+  ElvisWatchTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: App/ElvisWatchTV
+      - path: Sources/ElvisCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+        INFOPLIST_KEY_CFBundleDisplayName: Elvis Watch
+        INFOPLIST_KEY_LSRequiresIPhoneOS: false
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
+        INFOPLIST_KEY_TMDBReadAccessToken: ""
+        INFOPLIST_KEY_TMDBRegion: US
+        PRODUCT_BUNDLE_IDENTIFIER: com.aw.ElvisWatchTV
+        PRODUCT_NAME: Elvis Watch
+        TARGETED_DEVICE_FAMILY: 3
+schemes:
+  ElvisWatchTV:
+    build:
+      targets:
+        ElvisWatchTV: all
+    run:
+      config: Debug

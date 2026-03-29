@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>colors</key>
+	<array/>
+	<key>images</key>
+	<array>
+		<dict>
+			<key>catalogPath</key>
+			<string>/var/folders/3z/syzrc_jj20j788v5f0yrmkwr0000gn/T/Large-AppIcon-Scratch-E23D5E78-D9B1-47EE-96A7-4F7EB69E5A93.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameContent</string>
+			<key>relativePath</key>
+			<string>./App Icon - Large.imagestack/Back.imagestacklayer/Content.imageset</string>
+			<key>swiftSymbol</key>
+			<string>content</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameContent</string>
+			<key>relativePath</key>
+			<string>./App Icon &amp; Top Shelf Image.brandassets/App Icon - Small.imagestack/Back.imagestacklayer/Content.imageset</string>
+			<key>swiftSymbol</key>
+			<string>content</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/var/folders/3z/syzrc_jj20j788v5f0yrmkwr0000gn/T/Large-AppIcon-Scratch-E23D5E78-D9B1-47EE-96A7-4F7EB69E5A93.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameContent</string>
+			<key>relativePath</key>
+			<string>./App Icon - Large.imagestack/Front.imagestacklayer/Content.imageset</string>
+			<key>swiftSymbol</key>
+			<string>content</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameContent</string>
+			<key>relativePath</key>
+			<string>./App Icon &amp; Top Shelf Image.brandassets/App Icon - Small.imagestack/Front.imagestacklayer/Content.imageset</string>
+			<key>swiftSymbol</key>
+			<string>content</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameTopShelfImage</string>
+			<key>relativePath</key>
+			<string>./App Icon &amp; Top Shelf Image.brandassets/Top Shelf Image.imageset</string>
+			<key>swiftSymbol</key>
+			<string>topShelf</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameTopShelfImageWide</string>
+			<key>relativePath</key>
+			<string>./App Icon &amp; Top Shelf Image.brandassets/Top Shelf Image Wide.imageset</string>
+			<key>swiftSymbol</key>
+			<string>topShelfImageWide</string>
+		</dict>
+	</array>
+	<key>symbols</key>
+	<array/>
+</dict>
+</plist>

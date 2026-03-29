@@ -1,0 +1,16 @@
+{
+  "images" : [
+    {
+      "filename" : "top-shelf-wide.png",
+      "idiom" : "tv",
+      "scale" : "1x"
+    }
+  ],
+  "info" : {
+    "author" : "com.aw.ElvisWatchTV",
+    "version" : 1
+  },
+  "properties" : {
+    "template-rendering-intent" : "original"
+  }
+}
