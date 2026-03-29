@@ -26,5 +26,10 @@ let package = Package(
             dependencies: ["ElvisCore"],
             path: "Checks/ElvisCoreChecks"
         ),
+        .testTarget(
+            name: "ElvisCoreTests",
+            dependencies: ["ElvisCore"],
+            path: "Tests/ElvisCoreTests"
+        ),
     ]
 )

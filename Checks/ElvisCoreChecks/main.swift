@@ -41,6 +41,15 @@ check(
     "Provider ranking prefers living-room subscription apps"
 )
 
+var progress = FilmWatchProgress()
+progress.markWatched(films[0])
+progress.markWatched(films[1])
+check(progress.watchedCount(in: films) == 2, "Watch progress counts watched films")
+check(
+    progress.nextFilm(in: films) == films[2],
+    "Watch progress queues the next unwatched film in catalog order"
+)
+
 let providersJSON = """
 {
   "results": {

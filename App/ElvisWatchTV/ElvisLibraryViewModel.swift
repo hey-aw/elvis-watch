@@ -10,19 +10,24 @@ final class ElvisLibraryViewModel {
     var availabilityByFilmID: [Film.ID: FilmAvailability] = [:]
     var loadingFilmIDs: Set<Film.ID> = []
     var errorMessage: String?
+    var watchProgress: FilmWatchProgress
 
     private let client: TMDbClient?
     private let region: String
+    private let progressStore: any FilmWatchProgressStore
 
     init(
         films: [Film] = ElvisCatalog.elvisFilms,
         client: TMDbClient? = ElvisLibraryViewModel.makeClient(),
-        region: String = ElvisLibraryViewModel.makeRegion()
+        region: String = ElvisLibraryViewModel.makeRegion(),
+        progressStore: any FilmWatchProgressStore = UserDefaultsFilmWatchProgressStore()
     ) {
         self.films = films
         self.client = client
         self.region = region
-        self.selectedFilmID = films.first?.id
+        self.progressStore = progressStore
+        self.watchProgress = progressStore.load(films: films)
+        self.selectedFilmID = watchProgress.nextFilm(in: films)?.id ?? films.first?.id
         self.availabilityByFilmID = Dictionary(
             uniqueKeysWithValues: films.map { ($0.id, .placeholder(for: $0)) }
         )
@@ -41,6 +46,37 @@ final class ElvisLibraryViewModel {
             return films.first(where: { $0.id == selectedFilmID })
         }
         return filteredFilms.first
+    }
+
+    var watchedCount: Int {
+        watchProgress.watchedCount(in: films)
+    }
+
+    var remainingCount: Int {
+        films.count - watchedCount
+    }
+
+    var nextUpFilm: Film? {
+        watchProgress.nextFilm(in: films)
+    }
+
+    func isWatched(_ film: Film) -> Bool {
+        watchProgress.isWatched(film)
+    }
+
+    func toggleWatched(for film: Film) {
+        var updatedProgress = watchProgress
+        if updatedProgress.isWatched(film) {
+            updatedProgress.markUnwatched(film)
+        } else {
+            updatedProgress.markWatched(film)
+        }
+        watchProgress = updatedProgress
+        progressStore.save(updatedProgress)
+    }
+
+    func selectFilm(_ film: Film) {
+        selectedFilmID = film.id
     }
 
     func loadIfNeeded(for film: Film) async {
@@ -75,5 +111,30 @@ final class ElvisLibraryViewModel {
 
     private static func makeRegion() -> String {
         (Bundle.main.object(forInfoDictionaryKey: "TMDBRegion") as? String) ?? "US"
+    }
+}
+
+protocol FilmWatchProgressStore {
+    func load(films: [Film]) -> FilmWatchProgress
+    func save(_ progress: FilmWatchProgress)
+}
+
+struct UserDefaultsFilmWatchProgressStore: FilmWatchProgressStore {
+    private static let watchedFilmIDsKey = "watchedFilmIDs"
+
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
+    func load(films: [Film]) -> FilmWatchProgress {
+        let knownFilmIDs = Set(films.map(\.id))
+        let storedFilmIDs = Set(defaults.stringArray(forKey: Self.watchedFilmIDsKey) ?? [])
+        return FilmWatchProgress(watchedFilmIDs: storedFilmIDs.intersection(knownFilmIDs))
+    }
+
+    func save(_ progress: FilmWatchProgress) {
+        defaults.set(progress.watchedFilmIDs.sorted(), forKey: Self.watchedFilmIDsKey)
     }
 }

@@ -48,6 +48,48 @@
 			<key>uniqueIdentifier</key>
 			<string>1DA4BEBE-E0EA-4C6B-90C5-DEE46042874C</string>
 		</dict>
+		<key>9433E7F3-A16F-46CF-B451-6EA167BC4B7B</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>9433E7F3-A16F-46CF-B451-6EA167BC4B7B.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>W</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>2</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>ElvisWatch project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>ElvisWatchTV</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project ElvisWatch with scheme ElvisWatchTV</string>
+			<key>timeStartedRecording</key>
+			<real>796438161.64882505</real>
+			<key>timeStoppedRecording</key>
+			<real>796438170.25520098</real>
+			<key>title</key>
+			<string>Building project ElvisWatch with scheme ElvisWatchTV</string>
+			<key>uniqueIdentifier</key>
+			<string>9433E7F3-A16F-46CF-B451-6EA167BC4B7B</string>
+		</dict>
 	</dict>
 </dict>
 </plist>

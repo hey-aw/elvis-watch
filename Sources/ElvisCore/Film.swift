@@ -14,6 +14,38 @@ public struct Film: Identifiable, Codable, Equatable, Hashable, Sendable {
     }
 }
 
+public struct FilmWatchProgress: Codable, Equatable, Sendable {
+    public var watchedFilmIDs: Set<Film.ID>
+
+    public init(watchedFilmIDs: Set<Film.ID> = []) {
+        self.watchedFilmIDs = watchedFilmIDs
+    }
+
+    public func isWatched(_ film: Film) -> Bool {
+        watchedFilmIDs.contains(film.id)
+    }
+
+    public func watchedCount(in films: [Film]) -> Int {
+        films.reduce(into: 0) { count, film in
+            if isWatched(film) {
+                count += 1
+            }
+        }
+    }
+
+    public func nextFilm(in films: [Film]) -> Film? {
+        films.first { !isWatched($0) }
+    }
+
+    public mutating func markWatched(_ film: Film) {
+        watchedFilmIDs.insert(film.id)
+    }
+
+    public mutating func markUnwatched(_ film: Film) {
+        watchedFilmIDs.remove(film.id)
+    }
+}
+
 public enum ElvisCatalog {
     public static let elvisFilms: [Film] = [
         Film(title: "Love Me Tender", year: 1956, letterboxdSlug: "love-me-tender"),
