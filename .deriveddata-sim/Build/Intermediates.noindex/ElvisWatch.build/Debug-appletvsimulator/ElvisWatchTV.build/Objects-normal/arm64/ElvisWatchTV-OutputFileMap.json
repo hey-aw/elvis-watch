@@ -16,26 +16,6 @@
     "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
     "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
   },
-  "/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/ElvisLibraryView.swift" : {
-    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.swiftconstvalues",
-    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.d",
-    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.dia",
-    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.o",
-    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.bc",
-    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.o",
-    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.swiftdeps",
-    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView~partial.swiftmodule"
-  },
-  "/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/ElvisLibraryViewModel.swift" : {
-    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.swiftconstvalues",
-    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.d",
-    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.dia",
-    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.o",
-    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.bc",
-    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.o",
-    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.swiftdeps",
-    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel~partial.swiftmodule"
-  },
   "/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/ElvisWatchApp.swift" : {
     "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisWatchApp.swiftconstvalues",
     "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisWatchApp.d",
@@ -45,6 +25,36 @@
     "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisWatchApp.o",
     "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisWatchApp.swiftdeps",
     "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisWatchApp~partial.swiftmodule"
+  },
+  "/Users/aw/Developer/elvis-watch/App/Shared/ElvisLibraryView.swift" : {
+    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.swiftconstvalues",
+    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.d",
+    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.dia",
+    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.o",
+    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.bc",
+    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.o",
+    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView.swiftdeps",
+    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryView~partial.swiftmodule"
+  },
+  "/Users/aw/Developer/elvis-watch/App/Shared/ElvisLibraryViewModel.swift" : {
+    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.swiftconstvalues",
+    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.d",
+    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.dia",
+    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.o",
+    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.bc",
+    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.o",
+    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel.swiftdeps",
+    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/ElvisLibraryViewModel~partial.swiftmodule"
+  },
+  "/Users/aw/Developer/elvis-watch/App/Shared/PosterImageRepository.swift" : {
+    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.swiftconstvalues",
+    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.d",
+    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.dia",
+    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.o",
+    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.bc",
+    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.o",
+    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository.swiftdeps",
+    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterImageRepository~partial.swiftmodule"
   },
   "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/Film.swift" : {
     "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Film.swiftconstvalues",
@@ -56,16 +66,6 @@
     "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Film.swiftdeps",
     "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Film~partial.swiftmodule"
   },
-  "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/FilmWatchProgressStore.swift" : {
-    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.swiftconstvalues",
-    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.d",
-    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.dia",
-    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.o",
-    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.bc",
-    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.o",
-    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore.swiftdeps",
-    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/FilmWatchProgressStore~partial.swiftmodule"
-  },
   "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/Playback.swift" : {
     "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Playback.swiftconstvalues",
     "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Playback.d",
@@ -75,6 +75,16 @@
     "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Playback.o",
     "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Playback.swiftdeps",
     "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/Playback~partial.swiftmodule"
+  },
+  "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/PosterArt.swift" : {
+    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.swiftconstvalues",
+    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.d",
+    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.dia",
+    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.o",
+    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.bc",
+    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.o",
+    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt.swiftdeps",
+    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/PosterArt~partial.swiftmodule"
   },
   "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/TMDb.swift" : {
     "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/arm64/TMDb.swiftconstvalues",

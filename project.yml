@@ -10,13 +10,13 @@ targets:
     platform: tvOS
     deploymentTarget: "17.0"
     sources:
+      - path: App/Shared
       - path: App/ElvisWatchTV
       - path: Sources/ElvisCore
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
-        CODE_SIGN_ENTITLEMENTS: App/ElvisWatchTV/ElvisWatchTV.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: Elvis Watch
         INFOPLIST_KEY_LSRequiresIPhoneOS: false
         INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
@@ -25,10 +25,43 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.aw.ElvisWatchTV
         PRODUCT_NAME: Elvis Watch
         TARGETED_DEVICE_FAMILY: 3
+  ElvisWatchIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: App/Shared
+      - path: App/ElvisWatchIOS
+      - path: Sources/ElvisCore
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Elvis Watch
+        INFOPLIST_KEY_TMDBReadAccessToken: "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZmM2Y2IyMGQwYzFjYmE4M2QxYjY1MWExNGFhMzBiYiIsIm5iZiI6MTc3NDc0NjI3OC4wMjMsInN1YiI6IjY5Yzg3YWE2OTE1NWJiMmIzNTExMDFjOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.bwR3VriTvLJrVS38uLIBAX3G8BDs4amP2x7v9S4uEDc"
+        INFOPLIST_KEY_TMDBRegion: US
+        INFOPLIST_KEY_UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        PRODUCT_BUNDLE_IDENTIFIER: com.aw.ElvisWatchIOS
+        PRODUCT_NAME: Elvis Watch
+        TARGETED_DEVICE_FAMILY: "1,2"
 schemes:
   ElvisWatchTV:
     build:
       targets:
         ElvisWatchTV: all
+    run:
+      config: Debug
+  ElvisWatchIOS:
+    build:
+      targets:
+        ElvisWatchIOS: all
     run:
       config: Debug
