@@ -8,21 +8,21 @@
 	<array>
 		<dict>
 			<key>catalogPath</key>
-			<string>/var/folders/3z/syzrc_jj20j788v5f0yrmkwr0000gn/T/Large-AppIcon-Scratch-8CDBD141-B25D-4C40-8910-AB635AA947E4.xcassets</string>
+			<string>/var/folders/3z/syzrc_jj20j788v5f0yrmkwr0000gn/T/Large-AppIcon-Scratch-103D8BCB-A070-48E4-9C21-D2C619AFA91F.xcassets</string>
 			<key>objcSymbol</key>
 			<string>ACImageNameContent</string>
 			<key>relativePath</key>
-			<string>./App Icon - Large.imagestack/Back.imagestacklayer/Content.imageset</string>
+			<string>./App Icon - Large.imagestack/Front.imagestacklayer/Content.imageset</string>
 			<key>swiftSymbol</key>
 			<string>content</string>
 		</dict>
 		<dict>
 			<key>catalogPath</key>
-			<string>/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/Assets.xcassets</string>
+			<string>/var/folders/3z/syzrc_jj20j788v5f0yrmkwr0000gn/T/Large-AppIcon-Scratch-103D8BCB-A070-48E4-9C21-D2C619AFA91F.xcassets</string>
 			<key>objcSymbol</key>
 			<string>ACImageNameContent</string>
 			<key>relativePath</key>
-			<string>./App Icon &amp; Top Shelf Image.brandassets/App Icon - Small.imagestack/Front.imagestacklayer/Content.imageset</string>
+			<string>./App Icon - Large.imagestack/Back.imagestacklayer/Content.imageset</string>
 			<key>swiftSymbol</key>
 			<string>content</string>
 		</dict>
@@ -38,11 +38,11 @@
 		</dict>
 		<dict>
 			<key>catalogPath</key>
-			<string>/var/folders/3z/syzrc_jj20j788v5f0yrmkwr0000gn/T/Large-AppIcon-Scratch-8CDBD141-B25D-4C40-8910-AB635AA947E4.xcassets</string>
+			<string>/Users/aw/Developer/elvis-watch/App/ElvisWatchTV/Assets.xcassets</string>
 			<key>objcSymbol</key>
 			<string>ACImageNameContent</string>
 			<key>relativePath</key>
-			<string>./App Icon - Large.imagestack/Front.imagestacklayer/Content.imageset</string>
+			<string>./App Icon &amp; Top Shelf Image.brandassets/App Icon - Small.imagestack/Front.imagestacklayer/Content.imageset</string>
 			<key>swiftSymbol</key>
 			<string>content</string>
 		</dict>

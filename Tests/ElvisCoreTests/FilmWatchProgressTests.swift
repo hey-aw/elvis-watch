@@ -29,4 +29,14 @@ final class FilmWatchProgressTests: XCTestCase {
         XCTAssertNil(progress.nextFilm(in: films))
         XCTAssertEqual(progress.watchedCount(in: films), films.count)
     }
+
+    func testPrioritizedFilmsKeepUnwatchedQueueBeforeWatchedTitles() {
+        let films = Array(ElvisCatalog.elvisFilms.prefix(4))
+        let progress = FilmWatchProgress(watchedFilmIDs: [films[0].id, films[2].id])
+
+        XCTAssertEqual(
+            progress.prioritizedFilms(in: films),
+            [films[1], films[3], films[0], films[2]]
+        )
+    }
 }

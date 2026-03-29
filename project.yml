@@ -19,7 +19,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Elvis Watch
         INFOPLIST_KEY_LSRequiresIPhoneOS: false
         INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
-        INFOPLIST_KEY_TMDBReadAccessToken: ""
+        INFOPLIST_KEY_TMDBReadAccessToken: "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZmM2Y2IyMGQwYzFjYmE4M2QxYjY1MWExNGFhMzBiYiIsIm5iZiI6MTc3NDc0NjI3OC4wMjMsInN1YiI6IjY5Yzg3YWE2OTE1NWJiMmIzNTExMDFjOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.bwR3VriTvLJrVS38uLIBAX3G8BDs4amP2x7v9S4uEDc"
         INFOPLIST_KEY_TMDBRegion: US
         PRODUCT_BUNDLE_IDENTIFIER: com.aw.ElvisWatchTV
         PRODUCT_NAME: Elvis Watch

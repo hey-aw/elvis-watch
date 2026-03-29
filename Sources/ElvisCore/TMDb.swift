@@ -6,6 +6,13 @@ public struct TMDbMovieMatch: Codable, Equatable, Sendable {
     public let releaseDate: String?
     public let posterPath: String?
 
+    public init(id: Int, title: String, releaseDate: String?, posterPath: String?) {
+        self.id = id
+        self.title = title
+        self.releaseDate = releaseDate
+        self.posterPath = posterPath
+    }
+
     enum CodingKeys: String, CodingKey {
         case id
         case title
@@ -13,9 +20,16 @@ public struct TMDbMovieMatch: Codable, Equatable, Sendable {
         case posterPath = "poster_path"
     }
 
+    public func posterURL(width: Int) -> URL? {
+        TMDbImageURL.make(path: posterPath, width: width)
+    }
+
     public var posterURL: URL? {
-        guard let posterPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w500\(posterPath)")
+        posterURL(width: 500)
+    }
+
+    public var thumbnailPosterURL: URL? {
+        posterURL(width: 185)
     }
 }
 
@@ -100,7 +114,8 @@ public struct TMDbClient: Sendable {
         let providers = try await watchProviders(forMovieID: match.id, region: region)
         return FilmAvailability(
             film: film,
-            posterURL: match.posterURL,
+            posterURL: match.posterURL ?? film.posterURL,
+            thumbnailPosterURL: match.thumbnailPosterURL ?? film.thumbnailPosterURL,
             providers: ProviderRanking.rank(providers),
             playbackDestination: .appleTVSearch(for: film)
         )
@@ -156,4 +171,3 @@ public struct TMDbClient: Sendable {
         return try decoder.decode(Response.self, from: data)
     }
 }
-

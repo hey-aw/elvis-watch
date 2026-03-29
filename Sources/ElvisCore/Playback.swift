@@ -65,17 +65,24 @@ public struct PlaybackDestination: Equatable, Sendable {
 public struct FilmAvailability: Equatable, Sendable {
     public let film: Film
     public let posterURL: URL?
+    public let thumbnailPosterURL: URL?
     public let providers: [StreamingProvider]
     public let playbackDestination: PlaybackDestination
+
+    public var preferredArtworkURL: URL? {
+        posterURL ?? thumbnailPosterURL
+    }
 
     public init(
         film: Film,
         posterURL: URL?,
+        thumbnailPosterURL: URL?,
         providers: [StreamingProvider],
         playbackDestination: PlaybackDestination
     ) {
         self.film = film
         self.posterURL = posterURL
+        self.thumbnailPosterURL = thumbnailPosterURL
         self.providers = providers
         self.playbackDestination = playbackDestination
     }
@@ -83,7 +90,8 @@ public struct FilmAvailability: Equatable, Sendable {
     public static func placeholder(for film: Film) -> FilmAvailability {
         FilmAvailability(
             film: film,
-            posterURL: nil,
+            posterURL: film.posterURL,
+            thumbnailPosterURL: film.thumbnailPosterURL,
             providers: [],
             playbackDestination: .appleTVSearch(for: film)
         )

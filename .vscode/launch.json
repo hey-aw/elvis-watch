@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:elvis-watch}",
+            "name": "Debug ElvisCoreChecks",
+            "target": "ElvisCoreChecks",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug ElvisCoreChecks"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:elvis-watch}",
+            "name": "Release ElvisCoreChecks",
+            "target": "ElvisCoreChecks",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release ElvisCoreChecks"
+        }
+    ]
+}

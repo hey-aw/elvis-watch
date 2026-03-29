@@ -56,6 +56,16 @@
     "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/Film.swiftdeps",
     "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/Film~partial.swiftmodule"
   },
+  "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/FilmWatchProgressStore.swift" : {
+    "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.swiftconstvalues",
+    "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.d",
+    "diagnostics" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.dia",
+    "index-unit-output-path" : "/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.o",
+    "llvm-bc" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.bc",
+    "object" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.o",
+    "swift-dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore.swiftdeps",
+    "swiftmodule" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/FilmWatchProgressStore~partial.swiftmodule"
+  },
   "/Users/aw/Developer/elvis-watch/Sources/ElvisCore/Playback.swift" : {
     "const-values" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/Playback.swiftconstvalues",
     "dependencies" : "/Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/Objects-normal/x86_64/Playback.d",

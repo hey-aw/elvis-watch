@@ -5,29 +5,28 @@ import Observation
 @Observable
 final class ElvisLibraryViewModel {
     let films: [Film]
-    var selectedFilmID: Film.ID?
     var query = ""
     var availabilityByFilmID: [Film.ID: FilmAvailability] = [:]
     var loadingFilmIDs: Set<Film.ID> = []
-    var errorMessage: String?
+    var loadedFilmIDs: Set<Film.ID> = []
+    var errorMessageByFilmID: [Film.ID: String] = [:]
     var watchProgress: FilmWatchProgress
 
     private let client: TMDbClient?
     private let region: String
-    private let progressStore: any FilmWatchProgressStore
+    private let progressStore: any FilmWatchProgressStoring
 
     init(
         films: [Film] = ElvisCatalog.elvisFilms,
         client: TMDbClient? = ElvisLibraryViewModel.makeClient(),
         region: String = ElvisLibraryViewModel.makeRegion(),
-        progressStore: any FilmWatchProgressStore = UserDefaultsFilmWatchProgressStore()
+        progressStore: any FilmWatchProgressStoring = FilmWatchProgressStore.make()
     ) {
         self.films = films
         self.client = client
         self.region = region
         self.progressStore = progressStore
         self.watchProgress = progressStore.load(films: films)
-        self.selectedFilmID = watchProgress.nextFilm(in: films)?.id ?? films.first?.id
         self.availabilityByFilmID = Dictionary(
             uniqueKeysWithValues: films.map { ($0.id, .placeholder(for: $0)) }
         )
@@ -41,11 +40,8 @@ final class ElvisLibraryViewModel {
         }
     }
 
-    var selectedFilm: Film? {
-        if let selectedFilmID {
-            return films.first(where: { $0.id == selectedFilmID })
-        }
-        return filteredFilms.first
+    var homeFilms: [Film] {
+        watchProgress.prioritizedFilms(in: filteredFilms)
     }
 
     var watchedCount: Int {
@@ -64,6 +60,10 @@ final class ElvisLibraryViewModel {
         watchProgress.isWatched(film)
     }
 
+    func errorMessage(for film: Film) -> String? {
+        errorMessageByFilmID[film.id]
+    }
+
     func toggleWatched(for film: Film) {
         var updatedProgress = watchProgress
         if updatedProgress.isWatched(film) {
@@ -75,12 +75,14 @@ final class ElvisLibraryViewModel {
         progressStore.save(updatedProgress)
     }
 
-    func selectFilm(_ film: Film) {
-        selectedFilmID = film.id
+    func preloadHomeFilms(limit: Int = 6) async {
+        for film in homeFilms.prefix(limit) {
+            await loadIfNeeded(for: film)
+        }
     }
 
     func loadIfNeeded(for film: Film) async {
-        guard availabilityByFilmID[film.id]?.providers.isEmpty != false else { return }
+        guard !loadedFilmIDs.contains(film.id) else { return }
         await refreshAvailability(for: film)
     }
 
@@ -91,16 +93,18 @@ final class ElvisLibraryViewModel {
 
         guard let client else {
             availabilityByFilmID[film.id] = .placeholder(for: film)
+            loadedFilmIDs.insert(film.id)
             return
         }
 
         do {
             availabilityByFilmID[film.id] = try await client.availability(for: film, region: region)
-            errorMessage = nil
+            errorMessageByFilmID[film.id] = nil
         } catch {
             availabilityByFilmID[film.id] = .placeholder(for: film)
-            errorMessage = "TMDb lookup failed. The app can still hand off to Apple TV search."
+            errorMessageByFilmID[film.id] = "TMDb lookup failed. The app can still hand off to Apple TV search."
         }
+        loadedFilmIDs.insert(film.id)
     }
 
     private static func makeClient() -> TMDbClient? {
@@ -111,30 +115,5 @@ final class ElvisLibraryViewModel {
 
     private static func makeRegion() -> String {
         (Bundle.main.object(forInfoDictionaryKey: "TMDBRegion") as? String) ?? "US"
-    }
-}
-
-protocol FilmWatchProgressStore {
-    func load(films: [Film]) -> FilmWatchProgress
-    func save(_ progress: FilmWatchProgress)
-}
-
-struct UserDefaultsFilmWatchProgressStore: FilmWatchProgressStore {
-    private static let watchedFilmIDsKey = "watchedFilmIDs"
-
-    private let defaults: UserDefaults
-
-    init(defaults: UserDefaults = .standard) {
-        self.defaults = defaults
-    }
-
-    func load(films: [Film]) -> FilmWatchProgress {
-        let knownFilmIDs = Set(films.map(\.id))
-        let storedFilmIDs = Set(defaults.stringArray(forKey: Self.watchedFilmIDsKey) ?? [])
-        return FilmWatchProgress(watchedFilmIDs: storedFilmIDs.intersection(knownFilmIDs))
-    }
-
-    func save(_ progress: FilmWatchProgress) {
-        defaults.set(progress.watchedFilmIDs.sorted(), forKey: Self.watchedFilmIDsKey)
     }
 }

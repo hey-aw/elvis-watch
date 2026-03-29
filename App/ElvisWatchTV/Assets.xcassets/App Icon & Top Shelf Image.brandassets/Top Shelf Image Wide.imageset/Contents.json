@@ -4,10 +4,14 @@
       "filename" : "top-shelf-wide.png",
       "idiom" : "tv",
       "scale" : "1x"
+    },
+    {
+      "idiom" : "tv",
+      "scale" : "2x"
     }
   ],
   "info" : {
-    "author" : "com.aw.ElvisWatchTV",
+    "author" : "xcode",
     "version" : 1
   },
   "properties" : {

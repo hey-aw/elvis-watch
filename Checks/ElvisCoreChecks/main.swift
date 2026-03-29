@@ -15,11 +15,21 @@ func check(_ condition: @autoclosure () -> Bool, _ message: String) -> Bool {
 let films = ElvisCatalog.elvisFilms
 check(films.count == 31, "Elvis catalog contains 31 films")
 check(
-    films.first == Film(title: "Love Me Tender", year: 1956, letterboxdSlug: "love-me-tender"),
+    films.first == Film(
+        title: "Love Me Tender",
+        year: 1956,
+        letterboxdSlug: "love-me-tender",
+        tmdbPosterPath: "/4PdRIIrBN4q8H7f8yGbd0ScpTjh.jpg"
+    ),
     "Catalog starts with Love Me Tender (1956)"
 )
 check(
-    films.last == Film(title: "The Trouble with Girls", year: 1969, letterboxdSlug: "the-trouble-with-girls"),
+    films.last == Film(
+        title: "The Trouble with Girls",
+        year: 1969,
+        letterboxdSlug: "the-trouble-with-girls",
+        tmdbPosterPath: "/hMGjplBCvmnpFTielOBvbNx82ym.jpg"
+    ),
     "Catalog ends with The Trouble with Girls (1969)"
 )
 
@@ -49,6 +59,11 @@ check(
     progress.nextFilm(in: films) == films[2],
     "Watch progress queues the next unwatched film in catalog order"
 )
+check(
+    progress.prioritizedFilms(in: Array(films.prefix(4))).map(\.title)
+        == [films[2], films[3], films[0], films[1]].map(\.title),
+    "Watch progress prioritizes unwatched films ahead of watched titles"
+)
 
 let providersJSON = """
 {
@@ -66,5 +81,72 @@ let providersJSON = """
 
 let decoded = try JSONDecoder().decode(TMDbWatchProvidersResponse.self, from: Data(providersJSON.utf8))
 check(decoded.results["US"]?.flatrate?.count == 2, "TMDb provider response decodes")
+check(
+    FilmAvailability.placeholder(for: films[0]).thumbnailPosterURL != nil,
+    "Placeholder availability includes embedded poster art when present in the catalog"
+)
+
+let match = TMDbMovieMatch(
+    id: 7,
+    title: "Blue Hawaii",
+    releaseDate: "1961-11-22",
+    posterPath: "/blue-hawaii.jpg"
+)
+check(
+    match.thumbnailPosterURL?.absoluteString == "https://image.tmdb.org/t/p/w185/blue-hawaii.jpg",
+    "TMDb movie matches expose thumbnail poster art URLs"
+)
+
+struct MockHTTPSession: HTTPDataLoading {
+    let responses: [String: Data]
+
+    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        guard let url = request.url else {
+            throw URLError(.badURL)
+        }
+
+        let key = [url.path, url.query].compactMap { $0 }.joined(separator: "?")
+        guard let data = responses[key] else {
+            throw URLError(.fileDoesNotExist)
+        }
+
+        let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!
+        return (data, response)
+    }
+}
+
+let fallbackFilm = ElvisCatalog.elvisFilms[22]
+let fallbackClient = TMDbClient(
+    token: "test-token",
+    session: MockHTTPSession(
+        responses: [
+            "/3/search/movie?query=Clambake&year=1967&include_adult=false": Data(
+                """
+                {
+                  "results": [
+                    {
+                      "id": 42,
+                      "title": "Clambake",
+                      "release_date": "1967-12-20",
+                      "poster_path": null
+                    }
+                  ]
+                }
+                """.utf8
+            ),
+            "/3/movie/42/watch/providers": Data(providersJSON.utf8),
+        ]
+    )
+)
+
+let fallbackAvailability = try await fallbackClient.availability(for: fallbackFilm, region: "US")
+check(
+    fallbackAvailability.posterURL == fallbackFilm.posterURL,
+    "TMDb availability falls back to the catalog poster when TMDb search returns no poster"
+)
+check(
+    fallbackAvailability.thumbnailPosterURL == fallbackFilm.thumbnailPosterURL,
+    "TMDb availability keeps the catalog thumbnail when TMDb search returns no poster"
+)
 
 print("All ElvisCore checks passed.")
