@@ -39,4 +39,18 @@ final class FilmWatchProgressTests: XCTestCase {
             [films[1], films[3], films[0], films[2]]
         )
     }
+
+    func testQueueSummaryReportsSingleRemainingFilm() {
+        let films = Array(ElvisCatalog.elvisFilms.prefix(3))
+        let progress = FilmWatchProgress(watchedFilmIDs: [films[0].id, films[1].id])
+
+        XCTAssertEqual(progress.queueSummary(in: films), "1 film left in the queue.")
+    }
+
+    func testQueueSummaryReportsCompletedCatalog() {
+        let films = Array(ElvisCatalog.elvisFilms.prefix(2))
+        let progress = FilmWatchProgress(watchedFilmIDs: Set(films.map(\.id)))
+
+        XCTAssertEqual(progress.queueSummary(in: films), "You've watched the whole Elvis run.")
+    }
 }

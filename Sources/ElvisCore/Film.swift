@@ -61,6 +61,16 @@ public struct FilmWatchProgress: Codable, Equatable, Sendable {
         return unwatched + watched
     }
 
+    public func queueSummary(in films: [Film]) -> String {
+        let remainingCount = films.count - watchedCount(in: films)
+        if remainingCount == 0 {
+            return "You've watched the whole Elvis run."
+        }
+
+        let noun = remainingCount == 1 ? "film" : "films"
+        return "\(remainingCount) \(noun) left in the queue."
+    }
+
     public mutating func markWatched(_ film: Film) {
         watchedFilmIDs.insert(film.id)
     }
