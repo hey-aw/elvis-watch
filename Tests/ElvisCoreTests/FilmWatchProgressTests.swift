@@ -40,6 +40,26 @@ final class FilmWatchProgressTests: XCTestCase {
         )
     }
 
+    func testWatchedFilterReturnsOnlyWatchedFilmsInCatalogOrder() {
+        let films = Array(ElvisCatalog.elvisFilms.prefix(4))
+        let progress = FilmWatchProgress(watchedFilmIDs: [films[0].id, films[2].id])
+
+        XCTAssertEqual(
+            progress.prioritizedFilms(in: films, filter: .watched),
+            [films[0], films[2]]
+        )
+    }
+
+    func testUnwatchedFilterReturnsOnlyUnwatchedFilmsInCatalogOrder() {
+        let films = Array(ElvisCatalog.elvisFilms.prefix(4))
+        let progress = FilmWatchProgress(watchedFilmIDs: [films[0].id, films[2].id])
+
+        XCTAssertEqual(
+            progress.prioritizedFilms(in: films, filter: .unwatched),
+            [films[1], films[3]]
+        )
+    }
+
     func testQueueSummaryReportsSingleRemainingFilm() {
         let films = Array(ElvisCatalog.elvisFilms.prefix(3))
         let progress = FilmWatchProgress(watchedFilmIDs: [films[0].id, films[1].id])
@@ -52,5 +72,13 @@ final class FilmWatchProgressTests: XCTestCase {
         let progress = FilmWatchProgress(watchedFilmIDs: Set(films.map(\.id)))
 
         XCTAssertEqual(progress.queueSummary(in: films), "You've watched the whole Elvis run.")
+    }
+
+    func testWatchedAndUnwatchedPartitionsPreserveCatalogOrder() {
+        let films = Array(ElvisCatalog.elvisFilms.prefix(5))
+        let progress = FilmWatchProgress(watchedFilmIDs: [films[1].id, films[3].id])
+
+        XCTAssertEqual(progress.unwatchedFilms(in: films), [films[0], films[2], films[4]])
+        XCTAssertEqual(progress.watchedFilms(in: films), [films[1], films[3]])
     }
 }

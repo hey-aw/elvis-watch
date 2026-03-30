@@ -14,6 +14,7 @@ final class PosterArtTests: XCTestCase {
             film: film,
             posterURL: posterURL,
             thumbnailPosterURL: thumbnailURL,
+            logline: nil,
             providers: [],
             playbackDestination: .appleTVSearch(for: film)
         )

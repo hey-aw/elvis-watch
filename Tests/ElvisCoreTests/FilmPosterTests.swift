@@ -32,6 +32,7 @@ final class FilmPosterTests: XCTestCase {
 
         XCTAssertEqual(availability.posterURL, film.posterURL)
         XCTAssertEqual(availability.thumbnailPosterURL, film.thumbnailPosterURL)
+        XCTAssertNil(availability.logline)
     }
 
     func testPreferredArtworkUsesFullPosterBeforeThumbnail() {

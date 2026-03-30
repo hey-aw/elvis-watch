@@ -5,12 +5,14 @@ public struct TMDbMovieMatch: Codable, Equatable, Sendable {
     public let title: String
     public let releaseDate: String?
     public let posterPath: String?
+    public let overview: String?
 
-    public init(id: Int, title: String, releaseDate: String?, posterPath: String?) {
+    public init(id: Int, title: String, releaseDate: String?, posterPath: String?, overview: String? = nil) {
         self.id = id
         self.title = title
         self.releaseDate = releaseDate
         self.posterPath = posterPath
+        self.overview = overview
     }
 
     enum CodingKeys: String, CodingKey {
@@ -18,6 +20,7 @@ public struct TMDbMovieMatch: Codable, Equatable, Sendable {
         case title
         case releaseDate = "release_date"
         case posterPath = "poster_path"
+        case overview
     }
 
     public func posterURL(width: Int) -> URL? {
@@ -116,6 +119,7 @@ public struct TMDbClient: Sendable {
             film: film,
             posterURL: match.posterURL ?? film.posterURL,
             thumbnailPosterURL: match.thumbnailPosterURL ?? film.thumbnailPosterURL,
+            logline: match.overview?.nilIfBlank ?? film.logline?.nilIfBlank,
             providers: ProviderRanking.rank(providers),
             playbackDestination: .appleTVSearch(for: film)
         )
@@ -169,5 +173,12 @@ public struct TMDbClient: Sendable {
         }
 
         return try decoder.decode(Response.self, from: data)
+    }
+}
+
+private extension String {
+    var nilIfBlank: String? {
+        let trimmed = trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
     }
 }

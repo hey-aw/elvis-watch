@@ -1,8 +1,10 @@
+/Users/aw/Developer/elvis-watch/Sources/ElvisCore/ElvisCatalog.swift
 /Users/aw/Developer/elvis-watch/App/Shared/ElvisLibraryView.swift
 /Users/aw/Developer/elvis-watch/App/Shared/ElvisLibraryViewModel.swift
 /Users/aw/Developer/elvis-watch/App/ElvisWatchTV/ElvisWatchApp.swift
 /Users/aw/Developer/elvis-watch/Sources/ElvisCore/Film.swift
-/Users/aw/Developer/elvis-watch/Sources/ElvisCore/FilmWatchProgressStore.swift
 /Users/aw/Developer/elvis-watch/Sources/ElvisCore/Playback.swift
+/Users/aw/Developer/elvis-watch/Sources/ElvisCore/PosterArt.swift
+/Users/aw/Developer/elvis-watch/App/Shared/PosterImageRepository.swift
 /Users/aw/Developer/elvis-watch/Sources/ElvisCore/TMDb.swift
 /Users/aw/Developer/elvis-watch/.deriveddata-sim/Build/Intermediates.noindex/ElvisWatch.build/Debug-appletvsimulator/ElvisWatchTV.build/DerivedSources/GeneratedAssetSymbols.swift

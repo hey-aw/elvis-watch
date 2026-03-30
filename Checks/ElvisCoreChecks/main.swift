@@ -15,22 +15,30 @@ func check(_ condition: @autoclosure () -> Bool, _ message: String) -> Bool {
 let films = ElvisCatalog.elvisFilms
 check(films.count == 31, "Elvis catalog contains 31 films")
 check(
-    films.first == Film(
-        title: "Love Me Tender",
-        year: 1956,
-        letterboxdSlug: "love-me-tender",
-        tmdbPosterPath: "/4PdRIIrBN4q8H7f8yGbd0ScpTjh.jpg"
-    ),
+    films.first?.title == "Love Me Tender"
+        && films.first?.year == 1956
+        && films.first?.letterboxdSlug == "love-me-tender"
+        && (films.first?.tmdbMovieID ?? 0) > 0
+        && ((films.first?.logline?.isEmpty) == false),
     "Catalog starts with Love Me Tender (1956)"
 )
 check(
-    films.last == Film(
-        title: "The Trouble with Girls",
-        year: 1969,
-        letterboxdSlug: "the-trouble-with-girls",
-        tmdbPosterPath: "/hMGjplBCvmnpFTielOBvbNx82ym.jpg"
-    ),
+    films.last?.title == "The Trouble with Girls"
+        && films.last?.year == 1969
+        && films.last?.letterboxdSlug == "the-trouble-with-girls"
+        && (films.last?.tmdbMovieID ?? 0) > 0
+        && ((films.last?.logline?.isEmpty) == false),
     "Catalog ends with The Trouble with Girls (1969)"
+)
+check(
+    films.allSatisfy { film in
+        film.tmdbMovieID > 0
+            && !film.tmdbReleaseDate.isEmpty
+            && (film.tmdbRuntimeMinutes ?? 0) > 0
+            && !film.tmdbGenres.isEmpty
+            && ((film.logline?.isEmpty) == false)
+    },
+    "Catalog embeds TMDb dataset fields for every film"
 )
 
 let appleTVURL = PlaybackDestination.appleTVSearch(
@@ -84,6 +92,10 @@ check(decoded.results["US"]?.flatrate?.count == 2, "TMDb provider response decod
 check(
     FilmAvailability.placeholder(for: films[0]).thumbnailPosterURL != nil,
     "Placeholder availability includes embedded poster art when present in the catalog"
+)
+check(
+    FilmAvailability.placeholder(for: films[0]).logline == films[0].logline,
+    "Placeholder availability carries the embedded catalog logline"
 )
 
 let match = TMDbMovieMatch(

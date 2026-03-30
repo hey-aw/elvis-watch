@@ -2,12 +2,14 @@
 
 `Elvis Watch` is a native SwiftUI tvOS app for browsing the 31-film Elvis Letterboxd list at [letterboxd.com/davidavillani/list/elvis](https://letterboxd.com/davidavillani/list/elvis/).
 
-The app ships with the catalog embedded locally, then optionally enriches each film with poster art and US streaming providers from TMDb. Playback handoff uses Apple TV search so the user can jump to the title on Apple TV and continue in the installed service that carries it.
+The app now ships with a TMDb-backed base dataset embedded locally for all 31 films, including poster art, loglines, release dates, runtime, genres, and taglines. At runtime it can still enrich each film with live US streaming providers from TMDb. Playback handoff uses Apple TV search so the user can jump to the title on Apple TV and continue in the installed service that carries it.
 
 ## Project Layout
 
 - `Sources/ElvisCore`: shared catalog, playback, and TMDb lookup code.
+- `Data/elvis-films.tmdb.json`: generated TMDb snapshot for the Elvis catalog.
 - `Checks/ElvisCoreChecks`: executable smoke checks for the core logic.
+- `scripts/build_tmdb_base_dataset.py`: refreshes the embedded Elvis dataset from TMDb.
 - `App/ElvisWatchTV`: SwiftUI tvOS app code.
 - `project.yml`: `xcodegen` spec for the tvOS app target.
 
@@ -20,6 +22,14 @@ HOME=/tmp SWIFTPM_MODULECACHE_OVERRIDE=/tmp/org.swift.swiftpm swift run ElvisCor
 ```
 
 The `HOME=/tmp` override avoids sandbox cache-permission warnings in this environment.
+
+Refresh the embedded TMDb dataset:
+
+```bash
+uv run python scripts/build_tmdb_base_dataset.py
+```
+
+The script reads `TMDB_READ_ACCESS_TOKEN` from the environment when set, and otherwise falls back to the token already configured in `project.yml` for this repo. It rewrites both `Data/elvis-films.tmdb.json` and `Sources/ElvisCore/ElvisCatalog.swift`.
 
 ## Generate the tvOS App Project
 

@@ -5,6 +5,7 @@ import Combine
 final class ElvisLibraryViewModel: ObservableObject {
     let films: [Film]
     @Published var query = ""
+    @Published var browseFilter: FilmBrowseFilter = .allFilms
     @Published var availabilityByFilmID: [Film.ID: FilmAvailability] = [:]
     @Published var loadingFilmIDs: Set<Film.ID> = []
     @Published var loadedFilmIDs: Set<Film.ID> = []
@@ -40,7 +41,15 @@ final class ElvisLibraryViewModel: ObservableObject {
     }
 
     var homeFilms: [Film] {
-        watchProgress.prioritizedFilms(in: filteredFilms)
+        watchProgress.prioritizedFilms(in: filteredFilms, filter: browseFilter)
+    }
+
+    var unwatchedFilms: [Film] {
+        watchProgress.unwatchedFilms(in: filteredFilms)
+    }
+
+    var watchedFilms: [Film] {
+        watchProgress.watchedFilms(in: filteredFilms)
     }
 
     var watchedCount: Int {
@@ -61,6 +70,22 @@ final class ElvisLibraryViewModel: ObservableObject {
 
     func errorMessage(for film: Film) -> String? {
         errorMessageByFilmID[film.id]
+    }
+
+    func filmCount(for filter: FilmBrowseFilter) -> Int {
+        switch filter {
+        case .allFilms:
+            filteredFilms.count
+        case .unwatched:
+            unwatchedFilms.count
+        case .watched:
+            watchedFilms.count
+        }
+    }
+
+    func posterURL(for film: Film) -> URL? {
+        let availability = availabilityByFilmID[film.id] ?? .placeholder(for: film)
+        return PosterArt.preferredURL(for: film, availability: availability)
     }
 
     func toggleWatched(for film: Film) {
